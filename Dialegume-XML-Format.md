@@ -5,14 +5,16 @@ Using XML also helps integrate with tools outside of Godot. Before Dialegume's c
 
 ## File Types
 The following file formats are recommended, but are not required.
-* dxml - dialog files
-* cxml - character files
-* ixml - item files
+* .dlgm.xml - dialog, character, or item file without any wrapper.
+* .dlgm.html - dialog, character, or item file with a HTML wrapper.
 
 The following file formats are considered deprecated, and are only supported because the original test files use these extensions.
-* tldr-dxml - dialog file
-* tldr-cxml - character file
-* tldr-ixml - item file
+* .dxml - dialog files
+* .cxml - character files
+* .ixml - item files
+* .tldr-dxml - dialog file
+* .tldr-cxml - character file
+* .tldr-ixml - item file
 
 ## Tag List
 The following is a list of tags available to use. The following attributes are allowed on all tags.
@@ -21,11 +23,11 @@ id - Similar to meaning in HTML. Identifies a specific tag. This should always b
 
 class - Similar to meaning in HTML. Identifies a specific subset of tags. The same class can be shared among many tags. This is currently not used, but is reserved for future use.
 
-### `dialog` tag
-The `dialog` tag indicates the enclosed content is dialog (as opposed to a character or item).
+### `conversation` tag
+The `conversation` tag indicates the enclosed content is dialog (as opposed to a character or item). This used to be the `dialog` tag. The use of `dialog` is deprecated to prevent clashes with the HTML `dialog` tag.
 
 ### `enter` tag
-Indicates a new object is entering the script. Either `chr_id` and `chr_data` _**or**_ `itm_id` and `itm_data` must be defined. `side` must be defined.
+Indicates a new object is entering the script. Either `chr_id` _**or**_ `itm_id` must be defined. If `chr_id` is defined, then either `chr_data` must be defined and the tag be empty _**or**_ the tag must contain exactly one `character` child element with appropriate children. If `itm_id` is defined, then either `itm_data` must be defined and the tag be empty _**or**_ the tag must contain exactly one `item` child element with appropriate children. `side` must be defined.
 
 chr_id - ID that will be used to identify the character later in the script.
 
@@ -38,8 +40,6 @@ itm_data - Same as `chr_data`, but for items.
 side - The side of the screen the character or item should be placed on.
 
 priority - The priority of the character. This is used to indicate which character on a given side is the most important.
-
-This element should always be empty.
 
 ### `line` tag
 The `line` tag is used to indicate a character is saying something. The enclosed text is the bbcode formatted text to be displayed on-screen. If `chr_id` is not given, the line is assumed to be narration.
